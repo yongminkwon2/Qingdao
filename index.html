@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>칭다오 3박 4일 여행 총정리 (2026.12.26~29)</title>
+<style>
+:root{
+  --bg:#f3f7fa; --card:#fff; --ink:#1b2a36; --sub:#5b6b78; --line:#e1e8ee;
+  --main:#0d6e8c; --main2:#0a4f66; --accent:#e8543c; --warn:#fff4e0; --warnline:#f0b34a;
+  --danger:#fdecea; --dangerline:#e8543c; --ok:#e6f5ec; --okline:#3aa066;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+header.hero{background:linear-gradient(135deg,var(--main2),var(--main) 60%,#2aa3b8);color:#fff;padding:34px 20px 28px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:1.6rem;letter-spacing:-.02em}
+.hero p{margin:2px 0;opacity:.92;font-size:.95rem}
+.hero .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:.82rem}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav.top a{display:inline-block;padding:13px 14px;color:var(--main2);text-decoration:none;font-size:.88rem;font-weight:600}
+nav.top a:active{background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:16px 14px 80px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden;box-shadow:0 1px 3px rgba(20,40,60,.05)}
+section.card>h2{margin:0;padding:16px 18px;font-size:1.12rem;background:#eaf4f8;color:var(--main2);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;user-select:none}
+section.card>h2::after{content:"▾";transition:transform .2s;font-size:1rem}
+section.card.closed>h2::after{transform:rotate(-90deg)}
+section.card.closed .body{display:none}
+.body{padding:6px 18px 18px}
+h3{margin:20px 0 8px;font-size:1rem;color:var(--main);border-left:4px solid var(--main);padding-left:9px}
+ul{margin:6px 0;padding-left:20px}
+li{margin:4px 0}
+.note{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.93rem;border-left:4px solid}
+.note.warn{background:var(--warn);border-color:var(--warnline)}
+.note.danger{background:var(--danger);border-color:var(--dangerline)}
+.note.ok{background:var(--ok);border-color:var(--okline)}
+.note.info{background:#eaf4f8;border-color:var(--main)}
+.note b{font-weight:700}
+/* checklist */
+.progress{position:sticky;top:46px;z-index:10;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;align-items:center;gap:12px;font-size:.88rem}
+.bar{flex:1;height:10px;background:#e3edf2;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2aa3b8,#3aa066);transition:width .25s}
+.chk{display:flex;gap:11px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:23px;height:23px;margin-top:2px;border:2px solid #9bb3c0;border-radius:7px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.chk input:checked{background:var(--okline);border-color:var(--okline)}
+.chk input:checked::after{content:"✓";color:#fff;font-size:15px;font-weight:700;line-height:1}
+.chk input:checked~.t{color:#8a9aa5;text-decoration:line-through}
+.chk .t{flex:1;font-size:.96rem}
+.chk .t small{display:block;color:var(--sub);font-size:.82rem;text-decoration:none;margin-top:2px}
+.chk .t a{color:var(--main)}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:.8rem;color:var(--sub);cursor:pointer}
+/* tables */
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f6f9;white-space:nowrap}
+tr.today td{background:#fff9e8}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700;margin-right:4px}
+.tag.red{background:var(--danger);color:#b3321e}
+.tag.blue{background:#e1f0f6;color:var(--main2)}
+.tag.green{background:var(--ok);color:#22744a}
+.tag.gray{background:#eef1f3;color:#55646f}
+/* copy rows */
+.cp{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.cp:last-child{border-bottom:0}
+.cp .l{flex:1;min-width:0}
+.cp .k{font-size:.85rem;color:var(--sub)}
+.cp .z{font-size:1.08rem;font-weight:600;word-break:break-all}
+.cp .p{font-size:.82rem;color:var(--main)}
+.cp .m{font-size:.85rem;color:var(--sub)}
+button.copy{flex:none;border:1px solid var(--main);background:#fff;color:var(--main);border-radius:8px;padding:6px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+button.copy:active{background:var(--main);color:#fff}
+button.copy.done{background:var(--okline);border-color:var(--okline);color:#fff}
+.sos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.sos a{display:block;text-decoration:none;color:#fff;background:var(--accent);border-radius:12px;padding:12px;text-align:center;font-weight:700}
+.sos a small{display:block;font-weight:400;opacity:.9}
+.sos a.b{background:var(--main)}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;margin:10px 0 4px}
+.zh-big{font-size:1.02rem;background:#f6fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+code{background:#eef3f6;border-radius:5px;padding:1px 6px;font-size:.92em}
+.step{background:#f6fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.step b.n{display:inline-block;background:var(--main);color:#fff;border-radius:6px;padding:0 8px;margin-right:6px;font-size:.82rem}
+footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40px}
+@media print{nav.top,.progress,button.copy,.reset{display:none}section.card.closed .body{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🇨🇳 칭다오 3박 4일 여행 총정리</h1>
+  <p>2026년 12월 26일(토) ~ 12월 29일(화)</p>
+  <p>숙소: 칭다오 이하이 가든 호텔 5·4광장점</p>
+  <div class="chips">
+    <span class="chip">작성 기준 2026년 12월</span>
+    <span class="chip">출발 전 공지·날씨 재확인 권장</span>
+  </div>
+</header>
+
+<nav class="top" id="nav">
+  <a href="#s1">특이사항·날씨</a>
+  <a href="#s2">출국 체크리스트</a>
+  <a href="#s3">현지 상식</a>
+  <a href="#s4">공항</a>
+  <a href="#s5">고덕지도</a>
+  <a href="#s6">동선·여행지</a>
+  <a href="#s7">화장실</a>
+  <a href="#s8">배달앱</a>
+  <a href="#s9">🚨비상</a>
+  <a href="#s10">중국어</a>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section class="card" id="s1">
+<h2>1. 여행 전 핵심 특이사항 &amp; 날씨</h2>
+<div class="body">
+  <h3>특이사항 (꼭 먼저 체크!)</h3>
+  <div class="note danger"><b>🍺 칭다오 맥주박물관 휴관</b><br>2026.12.1 ~ 2027.2월 말 보수 공사. 일부 구역 2027-02-21, 전체 재개장 2027년 6월 말 예정.
+    <ul>
+      <li>덩저우루 <b>'1903 베이커리·기프트샵'</b>은 운영</li>
+      <li>타일류루(Tailiu Rd) <b>칭다오 순생 양조장 투어</b>는 온라인 사전 예약으로 이용 가능</li>
+    </ul>
+  </div>
+  <div class="note danger"><b>✨ 5·4광장 레이저쇼</b><br>동절기(9/16~4/15) 18:40 ~ 20:00 연속 상영.<br>
+    <b>매주 월요일 점검 휴연 → 12/28(월)은 안 켜짐!</b> 반드시 26(토)·27(일)·29(화) 중 하루에 감상.<br>
+    명당: 광장 바로 앞보다 옆쪽 <b>'올림픽 요트경기장'</b> 산책로 (빌딩 숲이 한눈에).
+  </div>
+  <div class="note warn"><b>⛪ 성 미카엘 성당</b> — 12/27(일) 오전은 미사로 내부 입장 제한 (오후 또는 29일 방문 권장)</div>
+  <div class="note warn"><b>🌉 잔교 끝 회란각</b> — 보수 공사(12월 중순 완공 예정)로 정자 내부 출입 제한 가능 (다리·갈매기 구경은 무료 개방)</div>
+  <div class="note warn"><b>⛰ 라오산 풍경구</b> — 12~2월 매표 15:00 마감 / 태청 케이블카 운행 중단 (강풍 시 타 케이블카도 중단 가능)</div>
+
+  <h3>12/26~29 예상 날씨 <small style="color:var(--sub);font-weight:400">(2026-12-21 예보 기준)</small></h3>
+  <div class="tw"><table>
+    <tr><th>날짜</th><th>기온</th><th>날씨</th></tr>
+    <tr><td>12/26 (토)</td><td>-5℃ ~ -1℃</td><td>맑음~흐림 · 바람 강함 <span class="tag red">가장 추운 날</span></td></tr>
+    <tr><td>12/27 (일)</td><td>-2℃ ~ 4℃</td><td>맑음</td></tr>
+    <tr><td>12/28 (월)</td><td>-2℃ ~ 2℃</td><td>맑음~흐림</td></tr>
+    <tr><td>12/29 (화)</td><td>-1℃ ~ 3℃</td><td>흐림</td></tr>
+  </table></div>
+  <div class="note info">바닷바람 때문에 체감온도가 실제 기온보다 훨씬 낮습니다.</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="card" id="s2">
+<h2>2. 출국 전 체크리스트</h2>
+<div class="body">
+  <div class="progress"><span id="pTxt">0 / 0</span><div class="bar"><i id="pBar"></i></div><button class="reset" id="resetBtn">초기화</button></div>
+  <div class="note info">체크 상태는 이 기기·브라우저에 자동 저장됩니다.</div>
+
+  <h3>📄 서류 &amp; 입국</h3>
+  <label class="chk"><input type="checkbox" data-k="c1"><span class="t">여권 유효기간 확인 + 여권 사본/사진 폰·클라우드에 백업 (분실 대비)</span></label>
+  <label class="chk"><input type="checkbox" data-k="c2"><span class="t">여행 내내 여권 실물 휴대 필수<small>전망대·관광지·병원 실명 확인용</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="c3"><span class="t">온라인 입국신고서 작성 &amp; QR코드 캡처 저장 (무비자라도 필수!)
+    <small>공식 무료 사이트: <a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener">s.nia.gov.cn/ArrivalCardFillingPC</a><br>또는 알리페이 앱 내 '移民局12367' 미니프로그램<br>⚠ 수수료를 요구하는 사칭 유료 사이트 절대 이용 금지</small></span></label>
+  <div class="cp" style="padding-left:34px"><div class="l"><div class="k">입국신고서용 영문 숙소 주소</div><div class="z" style="font-size:.95rem">5 Xianggang Middle Rd, Shinan District, Qingdao, Shandong, China, 266071</div></div><button class="copy" data-copy="5 Xianggang Middle Rd, Shinan District, Qingdao, Shandong, China, 266071">복사</button></div>
+  <label class="chk"><input type="checkbox" data-k="c4"><span class="t">항공권 / 호텔 바우처 / 여행자보험 증권 오프라인 캡처 저장</span></label>
+
+  <h3>📱 앱 설치 &amp; 한국에서 미리 인증 완료</h3>
+  <label class="chk"><input type="checkbox" data-k="a1"><span class="t"><b>알리페이 (Alipay · 支付宝)</b>
+    <small>결제 1순위 + 미니프로그램(디디·메이투안·어러머·입국신고서·식당 QR 주문)<br>여권 실명인증 + '계정 및 보안 → 신분 정보' 모든 항목 입력 (안 하면 결제 정지 위험!)<br>트래블월렛/트래블로그/비자/마스터 카드 2장 이상 등록<br>출국 전 한국 다이소/편의점 등에서 결제 테스트 권장</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="a2"><span class="t"><b>위챗 (WeChat · 微信)</b>
+    <small>알리페이 오류/정지 대비 + 노점·QR 주문·현지 업체 소통용<br>지갑 → 하단 'ID Info(신분 정보)' 모든 항목 입력 + 카드 등록 + 여권 실명인증</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="a3"><span class="t"><b>고덕지도 (Amap · 高德地图)</b>
+    <small>구글맵·네이버지도는 중국에서 위치 어긋남 → 필수. 한국 번호(+82)로 가입 후 5번 섹션 중국어 검색명 전부 미리 즐겨찾기</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="a4"><span class="t"><b>파파고 (Papago)</b>
+    <small>메뉴판 사진 번역·대화 번역용. 설정에서 '중국어(간체) 오프라인 번역 팩' 미리 다운로드</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="a5"><span class="t"><b>따종디엔핑 (大众点评)</b>
+    <small>맛집·마사지 평점, 원격 줄서기, 할인 금액권, 배달 앱 우회 경로</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="a6"><span class="t"><b>디디(DiDi) / 메이투안(美团)</b>
+    <small>별도 앱 없이 알리페이 미니프로그램으로 써도 무방. 별도 설치 시 디디는 글로벌 'DiDi Rider' 말고 <b>'DiDi Greater China'</b></small></span></label>
+
+  <h3>🎫 사전 예매</h3>
+  <label class="chk"><input type="checkbox" data-k="r1"><span class="t">운상해천 전망대<small>트립닷컴·마이리얼트립 등, 여권 정보 입력</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="r2"><span class="t">극지해양세계<small>방문 시 사전 예매 추천</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="r3"><span class="t">라오산 풍경구<small>방문 시 사전 실명 예약 필수</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="r4"><span class="t">칭다오 순생 양조장 투어 (타일류루점)<small>방문 시 온라인 사전 예약</small></span></label>
+
+  <h3>🎒 통신 &amp; 짐 챙기기</h3>
+  <label class="chk"><input type="checkbox" data-k="p1"><span class="t">중국 전용망 eSIM(홍콩/마카오 경유) 또는 통신사 로밍 준비<small>VPN 없이 한국 앱 그대로 사용 가능</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="p2"><span class="t">보조배터리: <b>기내 반입만 가능</b> + 용량(mAh/Wh) 표기 선명<small>20,000mAh / 100Wh 이하, 표기가 지워지지 않아야 함</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="p3"><span class="t">멀티어댑터 1개<small>220V지만 11자·3구 콘센트 혼재</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="p4"><span class="t">비상용 현금 100~200위안<small>결제 앱 둘 다 막힐 때 대비, 소액권 섞어서</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="p5"><span class="t">휴대용 휴지 &amp; 물티슈<small>공중화장실 휴지 없는 곳 많음</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="p6"><span class="t">상비약: 감기약·해열진통제·소화제·지사제·밴드<small>중국 약국은 처방/언어 장벽 있음</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="p7"><span class="t">방한용품: 롱패딩/두꺼운 패딩, 목도리, 장갑, 핫팩, 보습제/립밤</span></label>
+  <label class="chk"><input type="checkbox" data-k="p8"><span class="t">여닫기 편한 가방<small>지하철 탈 때마다 가방 X-ray 검사</small></span></label>
+
+  <h3>✅ 출발 직전 최종 확인</h3>
+  <label class="chk"><input type="checkbox" data-k="f1"><span class="t">12/26~29 날씨 재확인</span></label>
+  <label class="chk"><input type="checkbox" data-k="f2"><span class="t">휴관 공지 재확인 (맥주박물관·회란각·성당 등)</span></label>
+  <label class="chk"><input type="checkbox" data-k="f3"><span class="t">병원 이전 안내 재확인</span></label>
+  <label class="chk"><input type="checkbox" data-k="f4"><span class="t">음성 파일 저장 확인 <small>칭다오-중국어-1~4.mp3</small></span></label>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="card" id="s3">
+<h2>3. 알면 좋은 현지 상식</h2>
+<div class="body">
+  <ul>
+    <li><b>알리페이 수수료</b>: 해외카드로 1회 200위안 초과 결제 시 약 3% 수수료 가능 → 큰 식사/쇼핑은 나눠 결제하거나 카드 조건 확인</li>
+    <li><b>와이파이 주의</b>: 호텔·공항 무료 와이파이에 연결하면 카카오톡·인스타·구글·네이버가 막힘 → 한국 앱은 eSIM/로밍 데이터로</li>
+    <li><b>택시(디디추싱)</b>: 알리페이 안에서 'DiDi Travel' 검색 → 한국어 화면 호출·자동 결제·기사님 채팅 번역 가능. 공항↔시내 톨비는 앱에 합산 청구</li>
+    <li><b>지하철 짐 검사</b>: 탈 때마다 공항처럼 X-ray 보안 검색대에 가방 통과</li>
+    <li><b>식당 비닐 수저 세트</b>: 밀봉된 수저·그릇 세트를 뜯으면 1~3위안 자리세가 붙는 경우 있음</li>
+    <li><b>식수</b>: 식당 물은 유료 생수나 따뜻한 차인 경우가 많고, 수돗물은 석회질이라 생수 구매 권장</li>
+    <li><b>화변기 주의</b>: 노점가·야외 공중화장실은 쪼그려 앉는 식이 많음 → <a href="#s7">7번 '깨끗한 화장실 리스트'</a> 활용</li>
+  </ul>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="card" id="s4">
+<h2>4. ★ 공항 (칭다오 자오둥 국제공항 · TAO)</h2>
+<div class="body">
+  <div class="note warn">칭다오공항은 시내(5·4광장)에서 차로 약 50~70분. 입국·이동·출국 동선을 미리 익혀 두세요!</div>
+
+  <h3>공항 층별 구조</h3>
+  <div class="tw"><table>
+    <tr><th>층</th><th>내용</th></tr>
+    <tr><td>지하 1층</td><td>GTC 종합교통센터 연결 · 지하철 8호선 승강장·매표소</td></tr>
+    <tr><td>1층</td><td>국제선 도착층 (외국인방문객서비스센터)</td></tr>
+    <tr><td>2층</td><td>국내선 도착층</td></tr>
+    <tr><td>3층</td><td>체크인 홀</td></tr>
+    <tr><td>4층</td><td>출발층</td></tr>
+  </table></div>
+
+  <h3>입국 시 체크 &amp; 유의사항</h3>
+  <label class="chk"><input type="checkbox" data-k="i1"><span class="t">여권 + 잔여 유효기간 6개월 이상 + 왕복 항공권/호텔 바우처 확인 대비</span></label>
+  <label class="chk"><input type="checkbox" data-k="i2"><span class="t">입국신고서 QR코드 미리 캡처<small>미리 안 썼으면 공항 현장 전자·종이 작성 가능(무료)</small></span></label>
+  <label class="chk"><input type="checkbox" data-k="i3"><span class="t">수하물 파손·미도착은 입국장 밖으로 나가기 전에 바로 신고</span></label>
+  <label class="chk"><input type="checkbox" data-k="i4"><span class="t">알리페이·위챗페이 인증이 안 됐다면 T1 터미널 '외국인방문객서비스센터'에서 설치·카드 등록 지원</span></label>
+  <label class="chk"><input type="checkbox" data-k="i5"><span class="t">입국장 나오자마자 데이터(eSIM/로밍) 켜서 알리페이·고덕지도 작동 확인</span></label>
+
+  <h3>공항 → 이하이 가든 호텔(5·4광장) 이동</h3>
+  <div class="step"><b class="n">①</b><b>지하철 8호선 직통</b> <span class="tag green">추천</span>
+    <div class="note ok" style="margin-top:8px"><b>2026.9.22 남부 구간 개통 — 환승 불필요!</b> 과거 후기의 '칭다오북역 3호선 환승'은 옛 정보. 이제 5·4광장역(五四广场站)까지 직통.</div>
+    <ul>
+      <li>요금 <b>7위안</b>(약 1,400원) / 일반 약 55분, 쾌속(급행) 약 40분 내외</li>
+      <li>타는 곳: 입국장 → '综合交通中心(GTC) / 地铁(Metro)' 표지판 따라 지하 1층</li>
+      <li>결제: 무인 발권기(알리페이 QR) 또는 알리페이 '교통(Transport)' → 칭다오 메트로 승차코드</li>
+      <li>⚠ 쾌속 막차 <b>22:45</b> (10월 조정 기준, 성수기 23:15편 폐지). 짐 X-ray 필수, 음료는 한 모금 마셔보라 할 수 있음</li>
+      <li>도착 후: 5·4광장역은 2·3·8호선 대형 환승역 → 고덕지도에서 숙소 방향 <b>출구 번호·엘리베이터 위치</b> 확인</li>
+    </ul>
+  </div>
+  <div class="step"><b class="n">②</b><b>디디(DiDi) 택시</b> — 짐 많거나 밤 늦게 도착 시
+    <ul>
+      <li>약 100~200위안, 약 50~70분 (톨비 앱 합산)</li>
+      <li>공항 안에서 미리 부르지 말고, <code>网约车(온라인콜택시)</code> 표지판 따라 지정 픽업존(A/B구역 등) 도착 후 호출!</li>
+    </ul>
+    <div class="cp"><div class="l"><div class="k">목적지 입력 (반드시 이 이름으로)</div><div class="z">青岛颐海花园酒店(五四广场店)</div></div><button class="copy" data-copy="青岛颐海花园酒店(五四广场店)">복사</button></div>
+  </div>
+  <div class="step"><b class="n">③</b><b>공식 택시</b>
+    <ul><li><code>出租车(택시)</code> 안내판 따라 공식 승강장에서 줄 서서 탑승, 미터기 작동 확인</li></ul>
+    <div class="cp"><div class="l"><div class="k">기사님께 보여줄 주소</div><div class="z">山东省青岛市市南区香港中路5号</div></div><button class="copy" data-copy="山东省青岛市市南区香港中路5号">복사</button></div>
+  </div>
+
+  <h3>출국 시 보안검색·수하물 (매우 엄격!)</h3>
+  <div class="note danger"><b>최소 출발 2시간~2시간 30분 전</b> 공항 도착 권장 (보안검색·출국심사 대기 길고 꼼꼼함)</div>
+  <ul>
+    <li><b>보조배터리 (2025~2026 최신)</b>
+      <ul>
+        <li>위탁수하물 <b>절대 금지</b> → 기내 휴대만 (1인당 최대 2개, 100Wh 이하)</li>
+        <li>본체에 용량(mAh/Wh) 표기가 지워지지 않고 선명해야 함</li>
+        <li>기내에서 보조배터리로 폰 충전·사용 금지, 기내 선반 보관 금지 (좌석 아래 가방/앞주머니)</li>
+        <li>중국 '국내선'은 3C(CCC) 인증 필수(한국산 미인증 압수). 한국↔칭다오 '국제선 직항'은 3C 미적용</li>
+      </ul></li>
+    <li><b>라이터·성냥</b>: 휴대·위탁 모두 전면 금지 (압수!)</li>
+    <li><b>액체류</b>: 기내 반입 용기당 100ml 이하, 지퍼백 합산 1L 이하 (면세점 액체류·칭다오 맥주 등은 위탁수하물 또는 규정 확인)</li>
+    <li>우산·전자기기·우편물·보조배터리는 보안검색 때 미리 바구니에 꺼내두면 훨씬 빠름</li>
+  </ul>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="card" id="s5">
+<h2>5. ★ 고덕지도(高德地图) 즐겨찾기 리스트</h2>
+<div class="body">
+  <div class="note info">출국 전 고덕지도에서 아래 중국어(간체) 이름을 <b>복사 → 검색 → 즐겨찾기(收藏)</b>. 폴더를 '호텔/교통', '맛집/카페', '관광지', '화장실/몰', '비상(병원/영사관)'으로 나누면 편합니다.</div>
+  <div id="amap"></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="card" id="s6">
+<h2>6. 추천 동선 &amp; 여행지 특징</h2>
+<div class="body">
+  <h3>추천 동선</h3>
+  <div class="step"><b>🏨 도착일 / 5·4광장 날</b><br>체크인 → 도보로 완샹청 이동 → 루위(14:30~16:30 브레이크타임 피하기) → 5·4광장·올림픽 요트경기장 레이저쇼 (18:40~20:00, <b>12/28 월 제외</b>)</div>
+  <div class="step"><b>⛪ 구시가지 날</b> (27일 오후 또는 29일 추천)<br>잔교(오전) → 성 미카엘 성당(27일 오전 미사 피하기) → 신호산/소어산 → 메이다얼(점심·오픈런) → 1907 무비 클럽 카페 휴식</div>
+  <div class="step"><b>🌆 야시장/전망대 날</b><br>팔대관(바닐라 스페셜티 커피) → 운상해천 전망대(일몰~야경) → 타이동 야시장(핑크간판 꿔바로우 등)</div>
+
+  <h3>주요 여행지 상세</h3>
+  <div class="tw"><table>
+    <tr><th>장소</th><th>요금/예약</th><th>시간</th><th>소요</th></tr>
+    <tr><td><b>5·4광장 &amp; 올림픽 요트경기장</b></td><td>무료 · 예약 불필요</td><td>레이저쇼 18:40~20:00<br>(12/28 월 휴연)</td><td>40분~1시간</td></tr>
+    <tr><td><b>잔교</b></td><td>무료 · 예약 불필요</td><td>08:00~10:00 추천 (갈매기 많음)</td><td>30~50분</td></tr>
+    <tr><td><b>신호산 공원</b></td><td>공원 무료 / 전망대 10~20위안</td><td>06:00~20:00 (전망대 17:00 마감)</td><td>40분~1시간</td></tr>
+    <tr><td><b>소어산 공원</b></td><td>약 15위안 (실명 예약 시 여권)</td><td>07:30~17:30</td><td>30~50분</td></tr>
+    <tr><td><b>성 미카엘 성당</b></td><td>현장 10위안</td><td>08:30~17:00<br>(12/27 일 오전 미사 제한)</td><td>30~40분</td></tr>
+    <tr><td><b>운상해천 전망대 81층</b></td><td>성인 120위안 (80층 통합 150위안)<br><b>사전 예매 &amp; 여권 필수</b></td><td>09:00~21:00 (입장 마감 20:00)</td><td>1~1.5시간</td></tr>
+    <tr><td><b>극지해양세계</b></td><td><b>사전 예매 &amp; 여권 필수</b></td><td>08:30~16:30 (입장 마감 16:10)</td><td>2~3시간</td></tr>
+    <tr><td><b>라오산 풍경구</b></td><td><b>사전 실명 예약 &amp; 여권 필수</b></td><td>07:30~17:00 (매표 15:00 마감, 태청 케이블카 중단)</td><td>반나절 4~6시간</td></tr>
+  </table></div>
+  <ul>
+    <li><b>5·4광장</b>: 야외라 바람 매우 강함. 쇼 보기 전 완샹청/하이센스 플라자 실내 화장실 이용 권장</li>
+    <li><b>잔교</b>: 끝부분 회란각 보수로 내부 출입 제한 가능</li>
+    <li><b>소어산</b>: 신호산보다 경사 완만. 입구 화장실 비추천</li>
+    <li><b>운상해천</b>: 호텔에서 디디 5~10분. 실내라 따뜻하게 일몰·야경 감상</li>
+    <li><b>극지해양세계</b>: 추운 날 대안 코스</li>
+  </ul>
+
+  <h3>주요 맛집 영업시간</h3>
+  <div class="tw"><table>
+    <tr><th>식당</th><th>영업시간</th><th>추천 메뉴 / 메모</th></tr>
+    <tr><td><b>루위</b> (완샹청 5층)</td><td>10:30~14:30 / 16:30~21:00<br><span class="tag red">브레이크타임 주의</span></td><td>烤鱼 蒜香味(鲈鱼), 拍黄瓜</td></tr>
+    <tr><td><b>메이다얼</b> (중산로점)</td><td>10:00~22:30</td><td>风味茄子, 炸茄盒, 辣炒蛤蜊<br>저녁 웨이팅 길어 점심/오픈런 추천</td></tr>
+    <tr><td><b>타이동 야시장 핑크간판 꿔바로우</b></td><td>17:00~23:00</td><td>소 20위안 / 대 25위안</td></tr>
+  </table></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="card" id="s7">
+<h2>7. 깨끗한 화장실 실후기 검증 리스트</h2>
+<div class="body">
+  <h3>추천 카페 4곳</h3>
+  <div class="step"><b>1) 완샹청(믹스몰) 입점 카페</b> <code>青岛万象城</code><br>
+    일~목 10:00~22:00 / 금~토 10:00~22:30<br>
+    M Stand(L1), 팀홀튼(L1), 스타벅스 리저브(B1·L1), 스타벅스(L5), WAGAS(LG), 루이싱·차지티(L3), 헤이티(B1)<br>
+    칭다오 최상급 몰 화장실. <b>정문은 1층이 아니라 LG층.</b></div>
+  <div class="step"><b>2) 바닐라 스페셜티 커피 (팔대관점)</b> <code>香草咖啡(八大关店)</code><br>
+    매일 10:00~19:30, 호텔서 디디 10~15분<br>
+    2층 화장실 청결, 핸드워시·핸드크림 구비. 100년 된 벽돌 건물 오션뷰 (드립 44~46위안, 라떼 38위안, 케이크 60~65위안대). 겨울엔 2층 창가석 권장.</div>
+  <div class="step"><b>3) 1907 무비 클럽 카페</b> <code>1907光影俱乐部</code><br>
+    카페 11:00~22:00 / 박물관 화~일 10:00~17:30 (<b>월요일 12/28 휴관</b>)<br>
+    내부 화장실 깔끔. 앤티크 분위기에서 음료·휴식 용도 (식사보다 카페 위주).</div>
+  <div class="step"><b>4) 운상해천 전망대 81층 카페</b> <code>青岛云上海天</code><br>
+    매일 09:00~21:00 (입장 마감 20:00)<br>
+    신축 초고층 랜드마크라 화장실 매우 깔끔 (전망대 입장권 필요).</div>
+
+  <h3>🚫 피해야 할 곳 (실후기 비추천 / 화장실 없음)</h3>
+  <div class="note danger"><ul style="margin:0">
+    <li>타이동 야시장 내 리춘(Liqun) 쇼핑몰·공중화장실</li>
+    <li>타이동 야시장 안 스타벅스 (화장실 없음)</li>
+    <li>대학로 기린카페 (화변기)</li>
+    <li>소어산 공원 입구 화장실</li>
+    <li>잔교 카페베네 / 칭다오역 앞 맥도날드</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="card" id="s8">
+<h2>8. ★ 배달앱(메이투안 등) 막혔을 때 대처법</h2>
+<div class="body">
+  <div class="note warn">메이투안은 해외 번호(+82), VPN/프록시 IP, 화면공유 앱 켜짐 등을 감지하면 '네트워크 오류(网络异常)', '추가 인증', '계정 정지'를 띄우는 경우가 많습니다. 아래 순서대로 우회하세요!</div>
+
+  <div class="step"><b class="n">1단계</b><b>본 앱 버리고 미니프로그램으로 즉시 우회</b>
+    <ul>
+      <li>알리페이 검색창에 <code>美团</code> 또는 <code>美团外卖</code> → 알리페이 결제 시스템을 그대로 타서 바로 결제되는 경우 매우 많음</li>
+      <li>위챗 → 하단 '발견(发现)' → '미니프로그램(小程序)' → <code>美团外卖</code></li>
+      <li>따종디엔핑(大众点评) 앱 내 배달(外卖) 메뉴 (외국인 번호 차단이 비교적 덜 엄격)</li>
+    </ul></div>
+  <div class="step"><b class="n">2단계</b><b>다른 배달 서비스로 갈아타기</b> (전부 알리페이 내 검색 가능)
+    <ul>
+      <li><b>어러머(饿了么)</b>: 알리바바 계열, 알리페이 연동성 최고, 외국인 차단 적음, 심야 매장 많음</li>
+      <li><b>징동다오자(京东到家)</b>: 생수·간식·편의점·생필품 30분 내 배송</li>
+      <li><b>허마셴셩(盒马鲜生)</b>: 신선식품·과일·해산물·즉석 도시락 (도심 호텔에서 유용)</li>
+    </ul></div>
+  <div class="step"><b class="n">3단계</b><b>그래도 메이투안 본 앱을 써야 할 때</b>
+    <ul>
+      <li>VPN·프록시·화면 녹화/원격제어/화면공유 앱 전부 끄기</li>
+      <li>앱 캐시 삭제 또는 재설치 (호텔 와이파이 ↔ eSIM/로밍 데이터 전환 테스트)</li>
+      <li>고객센터 상담원 연결 (AI 챗봇에서 상담원 연결 반복 선택 후 아래 문장 전송)</li>
+    </ul>
+    <div class="cp"><div class="l"><div class="z">我是外国人，验证号码就会出现网络错误，现在很饿想点外卖，请帮我尽快解决。</div><div class="m">외국인인데 번호 인증 시 네트워크 오류가 납니다. 배고파서 배달 시키고 싶으니 빨리 해결해 주세요.</div></div><button class="copy" data-copy="我是外国人，验证号码就会出现网络错误，现在很饿想点外卖，请帮我尽快解决。">복사</button></div></div>
+  <div class="step"><b class="n">4단계</b><b>모든 배달 앱이 안 될 때</b>
+    <ul>
+      <li>호텔 프런트(前台)에 대리 주문 또는 근처 영업 중인 식당·편의점 안내 요청</li>
+      <li>숙소 도보 7분 <b>완샹청</b> 지하/1층 식당가·푸드코트·편의점 (일~목 22:00 / 금~토 22:30까지)</li>
+    </ul>
+    <div class="cp"><div class="l"><div class="z">我的外卖软件用不了，可以帮我点外卖或者告诉我附近开着的餐厅/便利店吗？</div><div class="m">제 배달 앱이 안 되는데, 대리 주문 도와주시거나 근처 문 연 식당/편의점 알려주실 수 있나요?</div></div><button class="copy" data-copy="我的外卖软件用不了，可以帮我点外卖或者告诉我附近开着的餐厅/便利店吗？">복사</button></div></div>
+
+  <h3>배달 성공 꿀팁 (공통)</h3>
+  <ul><li>주소는 영어 대신 호텔 중국어 정식 명칭으로 검색 + 지도 핀 위치 확인</li></ul>
+  <div class="cp"><div class="l"><div class="k">호텔 주소</div><div class="z">青岛颐海花园酒店(五四广场店)</div></div><button class="copy" data-copy="青岛颐海花园酒店(五四广场店)">복사</button></div>
+  <div class="cp"><div class="l"><div class="k">기사님께 남길 주문 메모</div><div class="z">请放在酒店前台，谢谢。我不会说中文，请发消息。</div><div class="m">호텔 프런트에 맡겨주세요. 감사합니다. 중국어 못 하니 메시지 주세요.</div></div><button class="copy" data-copy="请放在酒店前台，谢谢。我不会说中文，请发消息。">복사</button></div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="card" id="s9">
+<h2>9. 🚨 비상상황 대처 매뉴얼</h2>
+<div class="body">
+  <h3>중국 긴급 전화번호</h3>
+  <div class="sos">
+    <a href="tel:110">110<small>경찰/공안 (도난·범죄·분실)</small></a>
+    <a href="tel:120">120<small>구급차</small></a>
+    <a href="tel:119">119<small>화재/구조</small></a>
+    <a href="tel:122">122<small>교통사고</small></a>
+  </div>
+
+  <h3>대한민국 공식 긴급 연락처</h3>
+  <div class="sos">
+    <a class="b" href="tel:+8653288976001">영사관 대표전화<small>+86-532-8897-6001<br>09:00~17:30 (점심 12:00~13:30)</small></a>
+    <a class="b" href="tel:+8618660265087">영사관 24시간 당직<small>+86-186-6026-5087<br>야간/휴일 사건·사고</small></a>
+    <a class="b" href="tel:+82232100404" style="grid-column:1/-1">외교부 영사안전콜센터<small>+82-2-3210-0404 · 365일 24시간 · 한국어 통역·신속해외송금 지원</small></a>
+  </div>
+  <div class="cp"><div class="l"><div class="k">주칭다오 대한민국 총영사관 주소</div><div class="z" style="font-size:.95rem">山东省青岛市城阳区春阳路88号</div></div><button class="copy" data-copy="山东省青岛市城阳区春阳路88号">복사</button></div>
+
+  <h3>아플 때 / 외국인 진료 병원</h3>
+  <div class="note info">준비물: 여권 실물 + 해외여행자보험 증권(또는 정보) + 알리페이/카드</div>
+  <div class="step"><b>1순위</b> 칭다오시립병원 동원 국제외래 <code>青岛市市立医院东院 国际门诊</code> <span class="tag blue">5·4광장 동쪽 · 한국어 통역 후기</span><br>
+    山东省青岛市市南区东海中路5号 (B동 2층) · ☎ <a href="tel:053288905062">0532-8890-5062</a><br>
+    <b>⚠ 본부(胶州路1号) 말고 반드시 '东院(동원)'!</b></div>
+  <div class="step"><b>2순위</b> 칭다오 청양인민병원 국제외래 <code>青岛市城阳人民医院 国际门诊</code> <span class="tag gray">한국 환자 위주</span><br>
+    山东省青岛市城阳区长城路600号 · ☎ <a href="tel:053258000256">0532-5800-0256</a> (평일 08:00~12:00, 13:30~16:30)</div>
+  <div class="step"><b>3순위</b> 칭다오대학 부속병원 국제의료부 <code>青岛大学附属医院 国际医疗部</code> <span class="tag gray">영어 · 24시간 전화예약</span><br>
+    ☎ <a href="tel:053282912071">0532-8291-2071</a> · 노산 캠퍼스 이전 안내가 있으므로 <b>방문 전 꼭 전화 확인!</b></div>
+
+  <div class="cp"><div class="l"><div class="z">我身体不舒服，请送我去青岛市市立医院东院(东海中路5号)。</div><div class="m">몸이 안 좋습니다. 칭다오시립병원 동원(둥하이중루 5호)으로 데려다주세요.</div></div><button class="copy" data-copy="我身体不舒服，请送我去青岛市市立医院东院(东海中路5号)。">복사</button></div>
+  <div class="cp"><div class="l"><div class="z">请给我英文或中文的诊断书和收据(保险理赔用)。</div><div class="m">보험 청구용으로 진단서와 영수증을 주세요.</div></div><button class="copy" data-copy="请给我英文或中文的诊断书和收据(保险理赔用)。">복사</button></div>
+
+  <h3>여권 분실 시</h3>
+  <div class="step">
+    <b class="n">1</b>가까운 공안 파출소(派出所) 방문 → 분실 신고 후 <b>'여권 분실 확인서(护照丢失证明)'</b> 발급<br>
+    <b class="n">2</b>주칭다오 총영사관(또는 +86-186-6026-5087) 연락 → 긴급여권/여행증명서 발급 안내 (여권 사본 사진·증명사진 있으면 훨씬 빠름)<br>
+    <b class="n">3</b>중국 입국기록 확인 후 출국 전 출입국관리국 절차 확인 (영사관 안내에 따름)
+  </div>
+
+  <h3>알리페이 / 위챗페이 결제 정지·오류 시</h3>
+  <ul>
+    <li>알리페이 오류 → 즉시 위챗페이로 전환 (반대도 동일)</li>
+    <li>위챗페이 오류 → '지갑 → 하단 ID Info(신분 정보)' 다시 입력·여권 재인증하면 반나절 내 풀리는 경우 많음</li>
+    <li>200위안 초과 결제 실패 → 해외카드 한도/FDS(이상거래 차단) 또는 수수료 조건 문제 → 금액 나눠 결제하거나 다른 카드</li>
+    <li>둘 다 안 될 때 → 비상용 현금(100~200위안) + 카드사 앱에서 해외결제 차단 여부 확인 + 호텔 프런트/영사관 문의</li>
+  </ul>
+
+  <h3>택시(디디) 분실물 발생 시</h3>
+  <ul>
+    <li>알리페이 <code>DiDi</code> 주문 내역 → 탑승 기록 → 기사님 메시지/전화(채팅 번역 가능)로 바로 연락</li>
+    <li>길에서 잡은 일반 택시라면 영수증(发票)이나 번호판 사진 확인 후 경찰(110) 또는 호텔 프런트 도움 요청</li>
+  </ul>
+  <div class="cp"><div class="l"><div class="z">我把东西忘在出租车上了，能帮我联系司机吗？</div><div class="m">택시에 물건을 두고 내렸는데, 기사님께 연락 도와주실 수 있나요?</div></div><button class="copy" data-copy="我把东西忘在出租车上了，能帮我联系司机吗？">복사</button></div>
+
+  <h3>비상 중국어 (캡처해서 바로 보여주기)</h3>
+  <div id="emer"></div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="card" id="s10">
+<h2>10. 필수 중국어 회화</h2>
+<div class="body">
+  <input class="search" id="q" type="search" placeholder="🔍 한국어/중국어/병음 검색 (예: 계산, 택시, 고수)">
+  <h3>디디 전화번호 뒤 4자리 읽기</h3>
+  <div class="note warn">전화번호 읽을 때 <b>1은 yī(이)가 아니라 yāo(야오)</b>로 읽습니다!</div>
+  <div class="tw"><table>
+    <tr><td>0 líng(링)</td><td>1 <b>yāo(야오)</b></td><td>2 èr(얼)</td><td>3 sān(싼)</td><td>4 sì(쓰)</td></tr>
+    <tr><td>5 wǔ(우)</td><td>6 liù(리우)</td><td>7 qī(치)</td><td>8 bā(바)</td><td>9 jiǔ(지우)</td></tr>
+  </table></div>
+  <div id="phr"></div>
+  <p style="color:var(--sub);font-size:.85rem">🎧 함께 저장해 둔 음성 파일: 칭다오-중국어-1~4.mp3</p>
+</div>
+</section>
+
+<footer>
+  ※ 출발 직전 12/26~29 날씨·휴관 공지·병원 이전 안내만 한 번 더 확인하세요!<br>
+  즐거운 칭다오 여행 되세요 🍺
+</footer>
+</main>
+
+<script>
+(function(){
+  // ---------- data ----------
+  var AMAP=[
+    ["① 숙소 & 교통 (공항 · 기차역)",[
+      ["숙소 (이하이 가든 호텔 5·4광장점)","青岛颐海花园酒店(五四广场店)","주소: 山东省青岛市市南区香港中路5号 · 외곽에 비슷한 이름의 다른 지점이 있으니 반드시 '(五四广场店)' 확인!"],
+      ["칭다오 자오둥 국제공항","青岛胶东国际机场",""],
+      ["칭다오역 (구시가지/성당·잔교 근처)","青岛站",""],
+      ["칭다오북역","青岛北站",""],
+      ["5·4광장역 (지하철 2·3호선, 완샹청 연결)","五四广场站",""]]],
+    ["② 맛집 & 야시장",[
+      ["루위 (완샹청 5층)","炉鱼(青岛万象城店)",""],
+      ["메이다얼 (중산로점)","美达尔烧烤海鲜家常菜(中山路店)",""],
+      ["타이동 야시장 (핑크간판 꿔바로우 / Yohi 가게 앞)","台东步行街",""]]],
+    ["③ 청결 화장실 검증 카페",[
+      ["바닐라 스페셜티 커피 (팔대관점)","香草咖啡(八大关店)","青岛市市南区汇泉路18号 (은해대세계점과 혼동 주의!)"],
+      ["1907 무비 클럽 카페 (구시가지)","1907光影俱乐部","青岛市市南区湖北路17号"],
+      ["완샹청/믹스몰 (입점 카페 다수)","青岛万象城","青岛市市南区山东路6号甲"],
+      ["운상해천 전망대 (81층 카페)","青岛云上海天","青岛市市南区香港西路48号"]]],
+    ["④ 주요 관광지",[
+      ["5·4 광장","五四广场",""],
+      ["올림픽 요트경기장 (레이저쇼 명당)","青岛奥林匹克帆船中心",""],
+      ["잔교","栈桥",""],
+      ["성 미카엘 성당","圣弥厄尔教堂",""],
+      ["신호산 공원","信号山公园",""],
+      ["소어산 공원","小鱼山公园",""],
+      ["팔대관","八大关",""],
+      ["극지해양세계","青岛极地海洋世界",""],
+      ["라오산 풍경구","崂山风景区",""],
+      ["칭다오 맥주박물관 (2026.12~2027.2 휴관, 1903 샵만 운영)","青岛啤酒博物馆",""]]],
+    ["⑤ 깨끗한 화장실 / 대형몰 / 마사지",[
+      ["하이센스 플라자 (5·4광장 옆 명품몰)","海信广场",""],
+      ["샹그릴라 호텔 로비 (완샹청 옆)","青岛香格里拉大酒店",""],
+      ["스타벅스 중산로 상회점","星巴克(中山路商会店)","中山路72号"],
+      ["파크슨 백화점 (중산로)","百盛购物中心(中山路店)",""],
+      ["완다플라자 (타이동 야시장 근처)","台东万达广场",""],
+      ["무씨진공부 11호점 (타이동 발마사지)","武氏真功夫(台东店)","台东三路19号"]]],
+    ["⑥ 비상용 (병원 · 대한민국 총영사관)",[
+      ["칭다오시립병원 동원 국제외래 (한국어 통역 후기)","青岛市市立医院东院 国际门诊","山东省青岛市市南区东海中路5号 (본부 胶州路1号과 혼동 주의!)"],
+      ["칭다오 청양인민병원 국제외래 (한국 환자 위주)","青岛市城阳人民医院 国际门诊","山东省青岛市城阳区长城路600号"],
+      ["칭다오대학 부속병원 국제의료부 (방문 전 전화 필수)","青岛大学附属医院(崂山院区)","山东省青岛市崂山区海尔路59号"],
+      ["주칭다오 대한민국 총영사관","大韩民国驻青岛总领事馆","山东省青岛市城阳区春阳路88号"]]],
+    ["⑦ 급할 때 검색할 키워드",[
+      ["화장실","卫生间",""],
+      ["약국","药店",""],
+      ["편의점 (로손 罗森 / 패밀리마트 全家 / 세븐일레븐 7-ELEVEn)","便利店",""],
+      ["맥도날드 / KFC","麦当劳 / 肯德基",""]]]
+  ];
+  var EMER=[
+    ["도와주세요","请帮帮我。","Qǐng bāngbāng wǒ.","칭 방방 워."],
+    ["경찰 불러주세요","请报警。","Qǐng bàojǐng.","칭 바오징."],
+    ["구급차 불러주세요","请叫救护车。","Qǐng jiào jiùhùchē.","칭 지아오 지우후처."],
+    ["여권을 잃어버렸어요","我的护照丢了。","Wǒ de hùzhào diū le.","워 더 후자오 디우 러."],
+    ["지갑/폰을 잃어버렸어요","我的钱包/手机丢了。","Wǒ de qiánbāo/shǒujī diū le.","워 더 치엔바오/쇼우지 디우 러."],
+    ["한국 영사관에 연락해 주세요","请帮我联系韩国领事馆。","Qǐng bāng wǒ liánxì Hánguó lǐngshìguǎn.","칭 방워 리엔시 한궈 링스관."],
+    ["약국이 어디예요?","药店在哪里？","Yàodiàn zài nǎlǐ?","야오디엔 짜이 나리?"],
+    ["배탈 났어요","我拉肚子了。","Wǒ lā dùzi le.","워 라두즈 러."],
+    ["열이 나요","我发烧了。","Wǒ fāshāo le.","워 파샤오 러."],
+    ["한국어 할 수 있는 분 계세요?","这里有人会说韩语吗？","Zhèlǐ yǒu rén huì shuō Hányǔ ma?","저리 여우 런 후이 슈오 한위 마?"]
+  ];
+  var PHR=[
+    ["🚕 택시(디디) & 이동",[
+      ["이 번호 맞나요?","是这个号码吗？","Shì zhège hàomǎ ma?","쓰 저거 하오마 마?"],
+      ["여기로 가주세요","请去这里。","Qǐng qù zhèlǐ.","칭 취 저리."],
+      ["트렁크 열어주세요","请打开后备箱。","Qǐng dǎkāi hòubèixiāng.","칭 다카이 허우베이샹."],
+      ["어디에서 타나요?","在哪里上车？","Zài nǎlǐ shàngchē?","짜이 나리 상처?"],
+      ["정문 앞에 있어요","我在正门口等。","Wǒ zài zhèngménkǒu děng.","워 짜이 정먼커우 덩."],
+      ["길 건너편에 있어요","我在马路对面。","Wǒ zài mǎlù duìmiàn.","워 짜이 마루 뚜이미엔."],
+      ["여기서 내려주세요","请在这里停车。","Qǐng zài zhèlǐ tíngchē.","칭 짜이 저리 팅처."],
+      ["에어컨/히터 켜주세요","请开一下空调/暖气。","Qǐng kāi yíxià kōngtiáo/nuǎnqì.","칭 카이 이샤 콩탸오/놘치."],
+      ["조금 천천히 가주세요","请开慢一点。","Qǐng kāi màn yìdiǎn.","칭 카이 만 이디엔."],
+      ["미터기 켜주세요","请打表。","Qǐng dǎbiǎo.","칭 다뱌오."],
+      ["입구 / 출구가 어디예요?","入口 / 出口在哪里？","Rùkǒu / Chūkǒu zài nǎlǐ?","루커우 / 추커우 짜이 나리?"],
+      ["화장실 어디예요?","洗手间在哪里？","Xǐshǒujiān zài nǎlǐ?","시쇼우지엔 짜이 나리?"]]],
+    ["🍜 식당 · 주문 · 수량 · 결제",[
+      ["2명이에요","两位。","Liǎng wèi.","량 웨이."],
+      ["자리 있나요?","有位子吗？","Yǒu wèizi ma?","여우 웨이즈 마?"],
+      ["대기 번호표 주세요","请给我排号单。","Qǐng gěi wǒ páihàodān.","칭 게이워 파이하오단."],
+      ["얼마나 기다려야 해요?","要等多久？","Yào děng duōjiǔ?","야오 덩 뚜오지우?"],
+      ["메뉴판 주세요","请给我菜单。","Qǐng gěi wǒ càidān.","칭 게이워 차이단."],
+      ["QR이 안 열려요","扫码打不开。","Sǎomǎ dǎbukāi.","사오마 다부카이."],
+      ["고수 빼주세요","不要香菜。","Búyào xiāngcài.","부야오 샹차이."],
+      ["덜 맵게 / 안 맵게","微辣 / 不要辣。","Wēilà / Búyào là.","웨이라 / 부야오 라."],
+      ["얼음 빼주세요","去冰。","Qùbīng.","취빙."],
+      ["뜨거운 물 / 찬물 주세요","请给我热水 / 冰水。","Qǐng gěi wǒ rèshuǐ / bīngshuǐ.","칭 게이워 러수이 / 빙수이."],
+      ["칭다오 원장맥주 주세요","请给我青岛原浆啤酒。","Qǐng gěi wǒ Qīngdǎo yuánjiāng píjiǔ.","칭 게이워 칭다오 위엔장 피지우."],
+      ["이거 1개 / 1인분 주세요","我要一个这个 / 来一份这个。","Wǒ yào yí gè zhège / Lái yí fèn zhège.","워 야오 이거 저거 / 라이 이펀 저거."],
+      ["2개 / 2인분 주세요","两个 / 两份。","Liǎng gè / Liǎng fèn.","량 거 / 량 펀."],
+      ["하나씩 주세요","每样来一个。","Měiyàng lái yí gè.","메이양 라이 이거."],
+      ["이거랑 이거 하나씩","这个和这个，各来一份。","Zhège hé zhège, gè lái yí fèn.","저거 허 저거, 거 라이 이펀."],
+      ["차가운 걸로 주세요","要冰的。","Yào bīng de.","야오 빙 더."],
+      ["다 됐어요 (주문 끝)","就这些。","Jiù zhèxiē.","지우 저시에."],
+      ["이거 하나 더 주세요","再来一份这个。","Zàilái yí fèn zhège.","짜이라이 이펀 저거."],
+      ["포장해 주세요","请打包。","Qǐng dǎbāo.","칭 다바오."],
+      ["계산해 주세요","买单。","Mǎidān.","마이단."],
+      ["알리페이/위챗페이 되나요?","可以用支付宝/微信支付吗？","Kěyǐ yòng Zhīfùbāo/Wēixìn zhīfù ma?","커이 용 즈푸바오/웨이신 즈푸 마?"]]],
+    ["🏨 호텔 · 야시장 · 배달",[
+      ["체크인 할게요","我想办理入住。","Wǒ xiǎng bànlǐ rùzhù.","워샹 반리 루주."],
+      ["체크아웃 할게요","我想退房。","Wǒ xiǎng tuìfáng.","워샹 투이팡."],
+      ["짐 맡길 수 있나요?","可以寄存行李吗？","Kěyǐ jìcún xíngli ma?","커이 지춘 싱리 마?"],
+      ["와이파이 비번 뭐예요?","Wi-Fi密码是多少？","Wi-Fi mìmǎ shì duōshao?","와이파이 미마 쓰 뚜오샤오?"],
+      ["택시 불러주실 수 있나요?","可以帮我叫出租车吗？","Kěyǐ bāng wǒ jiào chūzūchē ma?","커이 방워 지아오 추주처 마?"],
+      ["얼마예요?","多少钱？","Duōshao qián?","뚜오샤오 치엔?"],
+      ["먹고 갈게요 / 포장요","在这里吃 / 打包。","Zài zhèlǐ chī / Dǎbāo.","짜이 저리 츠 / 다바오."],
+      ["봉투 하나 주세요","请给我一个袋子。","Qǐng gěi wǒ yí gè dàizi.","칭 게이워 이거 다이즈."],
+      ["작은 사이즈 / 큰 사이즈요","要小份 / 大份。","Yào xiǎo fèn / dà fèn.","야오 샤오펀 / 다펀."],
+      ["1층 로비에 두세요","请放在一楼大堂。","Qǐng fàng zài yīlóu dàtáng.","칭 팡짜이 이러우 다탕."],
+      ["프런트에 맡겨주세요","请放在前台。","Qǐng fàng zài qiántái.","칭 팡짜이 치엔타이."],
+      ["중국어 못 하니 메시지 주세요","我不会说中文，请发消息。","Wǒ búhuì shuō Zhōngwén, qǐng fā xiāoxi.","워 부후이 슈오 중원, 칭 파 샤오시."],
+      ["지금 내려가고 있어요","我现在下去拿。","Wǒ xiànzài xiàqù ná.","워 시엔짜이 샤취 나."]]]
+  ];
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+  // ---------- render amap ----------
+  var h="";
+  AMAP.forEach(function(g){
+    h+="<h3>"+esc(g[0])+"</h3>";
+    g[1].forEach(function(r){
+      h+='<div class="cp"><div class="l"><div class="k">'+esc(r[0])+'</div><div class="z">'+esc(r[1])+'</div>'+(r[2]?'<div class="m">'+esc(r[2])+'</div>':'')+'</div><button class="copy" data-copy="'+esc(r[1])+'">복사</button></div>';
+    });
+  });
+  document.getElementById("amap").innerHTML=h;
+
+  function phraseRow(r){
+    return '<div class="cp" data-s="'+esc((r.join(" ")).toLowerCase())+'"><div class="l"><div class="k">'+esc(r[0])+'</div><div class="z">'+esc(r[1])+'</div><div class="p">'+esc(r[2])+' · '+esc(r[3])+'</div></div><button class="copy" data-copy="'+esc(r[1])+'">복사</button></div>';
+  }
+  document.getElementById("emer").innerHTML=EMER.map(phraseRow).join("");
+  var ph="";
+  PHR.forEach(function(g){ph+='<div class="grp"><h3>'+esc(g[0])+'</h3>'+g[1].map(phraseRow).join("")+'</div>'});
+  document.getElementById("phr").innerHTML=ph;
+
+  // ---------- search ----------
+  document.getElementById("q").addEventListener("input",function(e){
+    var v=e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#phr .grp").forEach(function(g){
+      var any=false;
+      g.querySelectorAll(".cp").forEach(function(c){
+        var m=!v||c.getAttribute("data-s").indexOf(v)>-1;
+        c.style.display=m?"":"none"; if(m)any=true;
+      });
+      g.style.display=any?"":"none";
+    });
+  });
+
+  // ---------- copy ----------
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("button.copy"); if(!b)return;
+    var t=b.getAttribute("data-copy");
+    function ok(){var o=b.textContent;b.textContent="복사됨 ✓";b.classList.add("done");setTimeout(function(){b.textContent=o;b.classList.remove("done")},1200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+    function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){}document.body.removeChild(a)}
+  });
+
+  // ---------- collapse ----------
+  document.querySelectorAll("section.card>h2").forEach(function(h){
+    h.addEventListener("click",function(){h.parentNode.classList.toggle("closed")});
+  });
+  document.querySelectorAll("nav.top a").forEach(function(a){
+    a.addEventListener("click",function(){
+      var s=document.querySelector(a.getAttribute("href")); if(s)s.classList.remove("closed");
+    });
+  });
+
+  // ---------- checklist persistence ----------
+  var KEY="qingdao-trip-2026-12-checks";
+  var st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+  var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-k]'));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  function upd(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("pTxt").textContent=n+" / "+boxes.length;
+    document.getElementById("pBar").style.width=(boxes.length?n/boxes.length*100:0)+"%";
+  }
+  boxes.forEach(function(b){
+    b.checked=!!st[b.dataset.k];
+    b.addEventListener("change",function(){st[b.dataset.k]=b.checked;save();upd()});
+  });
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    if(confirm("체크 표시를 모두 해제할까요?")){boxes.forEach(function(b){b.checked=false});st={};save();upd()}
+  });
+  upd();
+})();
+</script>
+</body>
+</html>

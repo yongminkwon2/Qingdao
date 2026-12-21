@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>칭다오 3박 4일 여행 총정리 (2026.12.26~29)</title>
+<title>시아용민의 칭다오 3박 4일 여행 총정리 (2026.12.26~29)</title>
 <style>
 :root{
   --bg:#f3f7fa; --card:#fff; --ink:#1b2a36; --sub:#5b6b78; --line:#e1e8ee;
@@ -83,6 +83,38 @@ code{background:#eef3f6;border-radius:5px;padding:1px 6px;font-size:.92em}
 .step{background:#f6fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
 .step b.n{display:inline-block;background:var(--main);color:#fff;border-radius:6px;padding:0 8px;margin-right:6px;font-size:.82rem}
 footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40px}
+
+/* itinerary */
+.daytabs{display:flex;gap:6px;position:sticky;top:46px;z-index:9;background:#fff;padding:8px 0;margin:8px 0;overflow-x:auto}
+.daytabs button{flex:1;min-width:76px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font-size:.82rem;color:var(--sub);cursor:pointer;line-height:1.3}
+.daytabs button b{display:block;font-size:.95rem;color:var(--ink)}
+.daytabs button.on{background:var(--main);border-color:var(--main);color:#fff}
+.daytabs button.on b{color:#fff}
+.dayhead{background:linear-gradient(135deg,#eaf4f8,#f7fbfd);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 12px}
+.dayhead h4{margin:0 0 2px;font-size:1.08rem;color:var(--main2)}
+.dayhead p{margin:2px 0 0;font-size:.85rem;color:var(--sub)}
+.tl{position:relative;margin:0 0 6px 8px;padding-left:22px;border-left:3px solid #cfe3ec}
+.ev{position:relative;margin:0 0 14px}
+.ev::before{content:"";position:absolute;left:-31px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--main)}
+.ev.mv::before{width:9px;height:9px;left:-29px;top:10px;border-width:2px;border-color:#9bb3c0;background:#9bb3c0}
+.ev.opt::before{border-color:var(--accent)}
+.time{display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--main);border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.place{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 1px 2px rgba(20,40,60,.04)}
+.place .nm{font-size:1.04rem;font-weight:700}
+.place .nm span{margin-right:4px}
+.place .zhr{display:flex;align-items:center;gap:8px;margin-top:4px;background:#f3f8fb;border-radius:8px;padding:6px 8px}
+.place .zhr .z{flex:1;font-weight:600;font-size:.98rem;word-break:break-all}
+.place .ad{font-size:.8rem;color:var(--sub);margin-top:4px}
+.place ul{margin:6px 0 0;padding-left:18px;font-size:.88rem}
+.mvbox{font-size:.84rem;color:var(--sub);background:#f7f9fa;border:1px dashed #cdd8df;border-radius:10px;padding:7px 10px}
+.mvbox .ttl{font-weight:700;color:#55646f;margin-bottom:3px}
+.mvbox .r{display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0}
+.mvbox .r b{color:var(--ink)}
+.mvbox .cost{color:var(--accent);font-weight:700}
+.optbox{border:2px solid #f3c9c0;background:#fffaf8;border-radius:12px;padding:8px 10px}
+.optbox>.ttl{font-weight:700;color:var(--accent);margin-bottom:6px;font-size:.92rem}
+.optbox .place{margin:8px 0}
+.mini{font-size:.8rem;color:var(--sub)}
 @media print{nav.top,.progress,button.copy,.reset{display:none}section.card.closed .body{display:block}}
 </style>
 </head>
@@ -101,6 +133,7 @@ footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40p
 <nav class="top" id="nav">
   <a href="#s1">특이사항·날씨</a>
   <a href="#s2">출국 체크리스트</a>
+  <a href="#s11">📅일정·택시비</a>
   <a href="#s3">현지 상식</a>
   <a href="#s4">공항</a>
   <a href="#s5">고덕지도</a>
@@ -194,6 +227,21 @@ footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40p
   <label class="chk"><input type="checkbox" data-k="f2"><span class="t">휴관 공지 재확인 (맥주박물관·회란각·성당 등)</span></label>
   <label class="chk"><input type="checkbox" data-k="f3"><span class="t">병원 이전 안내 재확인</span></label>
   <label class="chk"><input type="checkbox" data-k="f4"><span class="t">음성 파일 저장 확인 <small>칭다오-중국어-1~4.mp3</small></span></label>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="card" id="s11">
+<h2>📅 ★ 내 일정별 동선 · 택시비 · 선택지</h2>
+<div class="body">
+  <div class="note info">장소 이름 옆 <b>복사</b>를 누르면 중국어 명칭이 복사됩니다 → 디디·고덕지도 검색창에 붙여넣기. 택시비는 디디 일반(快车) 추정치로, 시간대·정체·톨비에 따라 달라질 수 있습니다.</div>
+  <div class="tw"><table>
+    <tr><th>예상 교통비</th><th>금액</th></tr>
+    <tr><td>공항 왕복 (디디)</td><td>약 200~400위안 <span class="tag green">지하철 8호선 직통 시 편도 7위안</span></td></tr>
+    <tr><td>시내 3박 4일 전체</td><td>약 100~170위안 (한화 약 2~3만 원대)</td></tr>
+  </table></div>
+  <div class="daytabs" id="dayTabs"></div>
+  <div id="dayBody"></div>
 </div>
 </section>
 
@@ -487,8 +535,12 @@ footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40p
       ["5·4광장역 (지하철 2·3호선, 완샹청 연결)","五四广场站",""]]],
     ["② 맛집 & 야시장",[
       ["루위 (완샹청 5층)","炉鱼(青岛万象城店)",""],
+      ["이하이완 (올림픽요트센터점)","依海湾蒸鲜·手抓海鲜(奥帆中心店)","澳门路86号百丽广场西区128户"],
       ["메이다얼 (중산로점)","美达尔烧烤海鲜家常菜(中山路店)",""],
-      ["타이동 야시장 (핑크간판 꿔바로우 / Yohi 가게 앞)","台东步行街",""]]],
+      ["대홍문 지난바베큐 (민장로점)","大红门济南烧烤(闽江路店)","闽江路118号甲"],
+      ["다하푸 바베큐 (민장로)","大哈福","闽江路140号"],
+      ["타이동 야시장 (핑크간판 꿔바로우 / Yohi 가게 앞)","台东步行街",""],
+      ["삼림해선대배당 (타이동 야시장 안쪽)","森林海鲜大排档(丹阳路店)","丹阳路68号 (주변 호객 주의!)"]]],
     ["③ 청결 화장실 검증 카페",[
       ["바닐라 스페셜티 커피 (팔대관점)","香草咖啡(八大关店)","青岛市市南区汇泉路18号 (은해대세계점과 혼동 주의!)"],
       ["1907 무비 클럽 카페 (구시가지)","1907光影俱乐部","青岛市市南区湖北路17号"],
@@ -511,7 +563,9 @@ footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40p
       ["스타벅스 중산로 상회점","星巴克(中山路商会店)","中山路72号"],
       ["파크슨 백화점 (중산로)","百盛购物中心(中山路店)",""],
       ["완다플라자 (타이동 야시장 근처)","台东万达广场",""],
-      ["무씨진공부 11호점 (타이동 발마사지)","武氏真功夫(台东店)","台东三路19号"]]],
+      ["구적족도 민장루점 (발마사지·예약 위챗 yang45455565)","鸥迪足道(闽江路店)","山东省青岛市市南区闽江路19号"],
+      ["무씨진공부 9호점 (대체 마사지샵, 민장로)","武氏真功夫(9号店)",""],
+      ["무씨진공부 11호점 (대체 마사지샵, 타이동)","武氏真功夫(台东店)","台东三路19号"]]],
     ["⑥ 비상용 (병원 · 대한민국 총영사관)",[
       ["칭다오시립병원 동원 국제외래 (한국어 통역 후기)","青岛市市立医院东院 国际门诊","山东省青岛市市南区东海中路5号 (본부 胶州路1号과 혼동 주의!)"],
       ["칭다오 청양인민병원 국제외래 (한국 환자 위주)","青岛市城阳人民医院 国际门诊","山东省青岛市城阳区长城路600号"],
@@ -658,6 +712,107 @@ footer{text-align:center;color:var(--sub);font-size:.82rem;padding:10px 16px 40p
     if(confirm("체크 표시를 모두 해제할까요?")){boxes.forEach(function(b){b.checked=false});st={};save();upd()}
   });
   upd();
+})();
+</script>
+
+<script>
+(function(){
+  function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  // P: place card
+  function P(o){
+    var h='<div class="place"><div class="nm"><span>'+(o.i||"📍")+'</span>'+esc(o.ko)+(o.tag?' <span class="tag '+(o.tc||"blue")+'">'+esc(o.tag)+'</span>':'')+'</div>';
+    if(o.zh)h+='<div class="zhr"><div class="z">'+esc(o.zh)+'</div><button class="copy" data-copy="'+esc(o.zh)+'">복사</button></div>';
+    if(o.ad)h+='<div class="ad">📮 '+esc(o.ad)+'</div>';
+    if(o.ul&&o.ul.length)h+='<ul>'+o.ul.map(function(u){return '<li>'+u+'</li>'}).join('')+'</ul>';
+    return h+'</div>';
+  }
+  function T(time,o){return '<div class="ev">'+(time?'<span class="time">'+esc(time)+'</span>':'')+(typeof o==="string"?o:P(o))+'</div>'}
+  // M: move box. rows: [icon+mode, time, cost]
+  function M(title,rows,note){
+    var h='<div class="ev mv"><div class="mvbox"><div class="ttl">'+esc(title)+'</div>';
+    rows.forEach(function(r){h+='<div class="r"><b>'+esc(r[0])+'</b><span>⏱ '+esc(r[1])+'</span>'+(r[2]?'<span class="cost">'+esc(r[2])+'</span>':'')+(r[3]?'<span>'+esc(r[3])+'</span>':'')+'</div>'});
+    if(note)h+='<div class="mini">'+note+'</div>';
+    return h+'</div></div>';
+  }
+  function O(title,items){return '<div class="ev opt"><div class="optbox"><div class="ttl">🔀 '+esc(title)+'</div>'+items.map(P).join('')+'</div></div>'}
+  function N(t,c){return '<div class="note '+c+'" style="margin:0 0 12px">'+t+'</div>'}
+
+  var HOTEL={i:"🏨",ko:"이하이 가든 호텔 5·4광장점",zh:"青岛颐海花园酒店(五四广场店)",ad:"山东省青岛市市南区香港中路5号"};
+  var WXC={i:"🛍",ko:"완샹청 (믹스몰)",zh:"青岛万象城",ad:"青岛市市南区山东路6号甲"};
+  var FOOT={i:"💆",ko:"구적족도 민장루점 (발마사지)",zh:"鸥迪足道(闽江路店)",ad:"山东省青岛市市南区闽江路19号",ul:["영업 매일 약 10:30/11:00~23:30 (안내 상이)","저녁은 마감·웨이팅 많음 → 위챗 <code>yang45455565</code> 사전 예약","참고 가격: 발 60분 99위안 / 전신 60분 119위안 / 발+전신 90분 179위안 (한국어 메뉴·음료/간식)"]};
+  var MNU=function(d){return M("호텔·완샹청 → 구적족도",[["🚕 디디","5~6분","약 10~14위안"],["🚶 도보","약 15분",""]])};
+
+  var DAYS=[
+   {tab:"12/26 토",sub:"도착·이하이완",title:"첫째날 · 12/26(토) 도착 & 이하이완 & 밤 배달",
+    head:"최저 -5℃ ~ 최고 -1℃ · 바람 강함 (가장 추운 날)",
+    note:N("🥶 가장 추운 날 → 짧은 거리도 <b>디디</b> 추천","warn"),
+    html:[
+     T("17:25",{i:"✈",ko:"칭다오 자오둥 국제공항 도착",zh:"青岛胶东国际机场",ul:["입국심사·수하물 수령 → 보통 <b>18:10~18:25</b> 출구"]}),
+     M("공항 → 호텔",[["🚕 옵션 A 디디","50~70분","100~200위안","톨비 합산·짐 있으면 추천"],["🚇 옵션 B 지하철 8호선 직통","쾌속 ~40분 / 일반 ~55분","7위안","쾌속 막차 22:45"]],"현실적인 호텔 도착: <b>19:15~19:30</b>"),
+     T("19:15",Object.assign({},HOTEL,{tag:"체크인"})),
+     M("호텔 → 이하이완",[["🚶 도보","15~20분",""],["🚕 디디","5~8분","10~14위안"]]),
+     T("19:45",{i:"🦐",ko:"이하이완 (올림픽요트센터점) — 저녁 + 맥주",zh:"依海湾蒸鲜·手抓海鲜(奥帆中心店)",ad:"澳门路86号百丽广场西区128户",ul:["영업 10:00~22:00","라스트오더 감안 <b>20:30 전 입장</b> 권장"]}),
+     M("이하이완 → 호텔",[["🚶 도보","15~20분",""],["🚕 디디","5~8분","10~14위안"]]),
+     T("밤",{i:"🛵",ko:"밤 배달 (과일·먹거리)",ul:["알리페이 내 <code>美团外卖</code> / <code>饿了么</code>","피곤하면 바로 취침"]})
+    ]},
+   {tab:"12/27 일",sub:"구시가지·레이저쇼",title:"둘째날 · 12/27(일) 믹스몰 훠궈 · 구시가지 · 레이저쇼",
+    head:"최저 -2℃ ~ 최고 4℃ · 맑음",
+    note:N("⛪ 일요일이라 성 미카엘 성당 <b>오전 미사로 내부 제한</b> (오후 방문 OK)<br>✨ 5·4광장 <b>레이저쇼 정상 상영일</b> (12/28 월은 휴연)","warn"),
+    html:[
+     T("점심",Object.assign({},WXC,{ko:"믹스몰(완샹청) 훠궈",ul:["호텔에서 도보 약 7분 · 택시 불필요"]})),
+     M("믹스몰 → 구시가지 (중산로·대학로·소어산공원·카페)",[["🚕 디디","20~30분","20~35위안"],["🚇 지하철 3호선","약 20분",""]]),
+     T("오후",{i:"🏙",ko:"구시가지 산책 (중산로·대학로·카페)",ul:["성 미카엘 성당 <code>圣弥厄尔教堂</code> — 오후 입장 OK","소어산공원 <code>小鱼山公园</code> — <b>17:30 마감 → 17:30 전 입장</b>"]}),
+     M("구시가지 → 저녁 식당 (레이저쇼 18:40~20:00에 맞춰 이동!)",[["🚕 디디","20~30분","20~35위안"]]),
+     O("저녁 선택지",[
+       {i:"🍖",ko:"옵션 A · 대홍문 지난바베큐 민장로점",tag:"동선 추천",tc:"green",zh:"大红门济南烧烤(闽江路店)",ad:"闽江路118号甲",ul:["영업 11:00~14:00, 17:00~24:00 (늦은 시간도 여유)","→ 5·4광장: 도보 15~20분 / 디디 5~8분 (10~15위안)"]},
+       {i:"🍖",ko:"옵션 B · 다하푸 바베큐",tag:"동선 추천",tc:"green",zh:"大哈福",ad:"闽江路140号",ul:["영업 10:30~22:00 · 대홍문 바로 옆 블록","→ 5·4광장: 도보 15~20분 / 디디 5~8분 (10~15위안)"]},
+       {i:"🦀",ko:"옵션 C · 메이다얼 중산로점",tag:"비추천 동선",tc:"gray",zh:"美达尔烧烤海鲜家常菜(中山路店)",ul:["구시가지 내부라 이동은 짧음 (10:00~22:30)","레이저쇼 보러 5·4광장까지 디디 20~30분(20~35위안) 재이동 필요","셋째날 메이다얼과 중복 주의"]}
+     ]),
+     T("18:40~20:00",{i:"✨",ko:"5·4광장 · 올림픽 요트경기장 레이저쇼",zh:"青岛奥林匹克帆船中心",ul:["연속 상영 · 요트경기장 산책로가 빌딩 숲 뷰 명당","바람 매우 강함 → 쇼 전 완샹청/하이센스 플라자 실내 화장실"]}),
+     O("발마사지를 둘째날에 받을 경우",[Object.assign({},FOOT,{tag:"동선 최고",tc:"green",ul:FOOT.ul.concat(["5·4광장/대홍문/다하푸에서 도보 10~15분 / 디디 5~6분 (10~14위안) — 같은 민장로 권역"])})]),
+     T("밤",{i:"🛵",ko:"호텔 복귀 후 과일·야식 배달"})
+    ]},
+   {tab:"12/28 월",sub:"루위·야시장",title:"셋째날 · 12/28(월) 루위 · 믹스몰 · 메이다얼 · 타이동 야시장",
+    head:"최저 -2℃ ~ 최고 2℃ · 맑음~흐림",
+    note:N("🚫 레이저쇼 <b>휴연일</b> + 1907 무비 클럽 박물관 <b>휴관일</b> → 야시장 배치가 딱 좋음!","danger"),
+    html:[
+     T("10:30",{i:"🐟",ko:"루위 오픈런 (완샹청 5층)",zh:"炉鱼(青岛万象城店)",ul:["호텔 → 완샹청 도보 약 7분","영업 10:30~14:30 / 16:30~21:00 <b>(브레이크타임 주의)</b>","추천: 烤鱼 蒜香味(鲈鱼), 拍黄瓜"]}),
+     T("오후",Object.assign({},WXC,{ko:"믹스몰 구경 & 간식",ul:["차지티(L3)·헤이티(B1)·커피·에그타르트·수건케이크 구매","<span class='tag blue'>옵션</span> 딤섬 간식: 배 상태 보고 애매한 시간에 가볍게 / 배부르면 테이크아웃 or 생략"]})),
+     O("발마사지를 셋째날에 받을 경우",[Object.assign({},FOOT,{ul:["완샹청 → 구적족도: 디디 5~6분 (10~14위안) / 도보 15분","저녁 마감 빠를 수 있으니 위챗 <code>yang45455565</code> 사전 예약 권장"]})]),
+     M("완샹청(또는 구적족도) → 메이다얼",[["🚕 디디","20~30분","20~35위안"]]),
+     T("17:00 전후",{i:"🦀",ko:"메이다얼 (중산로점) — 저녁",zh:"美达尔烧烤海鲜家常菜(中山路店)",ul:["영업 10:00~22:30 · 저녁 웨이팅 길어 <b>17시 전후 이른 방문</b> 추천","추천: 风味茄子, 炸茄盒, 辣炒蛤蜊"]}),
+     M("메이다얼 → 타이동 야시장",[["🚕 디디","10~15분","12~20위안"]]),
+     T("저녁",{i:"🌃",ko:"타이동 야시장 — 핑크간판 꿔바로우 포장",zh:"台东步行街",ul:["Yohi 가게 앞 · 17:00~23:00 · 소 20위안 / 대 25위안"]}),
+     O("배가 안 부르면",[{i:"🦞",ko:"삼림해선대배당 (야시장 안쪽)",tag:"호객 주의",tc:"red",zh:"森林海鲜大排档(丹阳路店)",ad:"丹阳路68号",ul:["배부르면 생략"]}]),
+     M("타이동 야시장 → 호텔",[["🚕 디디","15~20분","15~25위안"]]),
+     T("밤",{i:"🛵",ko:"호텔 복귀 후 야식·과일 배달 (원할 때)"})
+    ]},
+   {tab:"12/29 화",sub:"체크아웃·공항",title:"넷째날 · 12/29(화) 아침 배달 & 체크아웃 & 공항",
+    head:"최저 -1℃ ~ 최고 3℃ · 흐림",
+    note:N("⏰ 출발 <b>2시간~2시간 30분 전</b> 공항 도착 기준으로 역산","info"),
+    html:[
+     T("아침",{i:"🥞",ko:"아침 배달",ul:["알리페이 내 <code>美团外卖</code> / <code>饿了么</code>","지엔빙(煎饼果子)·과일·음료 (전날 밤 예약 주문도 가능)"]}),
+     T("체크아웃",Object.assign({},HOTEL,{tag:"체크아웃"})),
+     M("호텔 → 공항",[["🚕 옵션 A 디디","50~70분","100~200위안","톨비 합산"],["🚇 옵션 B 지하철 8호선 직통","쾌속 ~40분 / 일반 ~55분","7위안"]]),
+     T("공항",{i:"✈",ko:"칭다오 자오둥 국제공항 (출국)",zh:"青岛胶东国际机场",ul:["<b>라이터·성냥 전면 금지</b>","보조배터리 기내 휴대 (사용·충전·선반 보관 금지)","보안검색 전 전자기기·보조배터리 미리 꺼내두기"]})
+    ]}
+  ];
+
+  var tabs=document.getElementById("dayTabs"),body=document.getElementById("dayBody");
+  DAYS.forEach(function(d,i){
+    var b=document.createElement("button");
+    b.innerHTML='<b>'+esc(d.tab)+'</b>'+esc(d.sub);
+    b.addEventListener("click",function(){show(i)});
+    tabs.appendChild(b);
+  });
+  function show(i){
+    var d=DAYS[i];
+    [].forEach.call(tabs.children,function(b,k){b.classList.toggle("on",k===i)});
+    body.innerHTML='<div class="dayhead"><h4>'+esc(d.title)+'</h4><p>🌡 '+esc(d.head)+'</p></div>'+d.note+'<div class="tl">'+d.html.join('')+'</div>';
+    try{localStorage.setItem("qd-day",i)}catch(e){}
+  }
+  var st=0;try{st=+localStorage.getItem("qd-day")||0}catch(e){}
+  show(st<DAYS.length?st:0);
 })();
 </script>
 </body>
